@@ -1,17 +1,18 @@
 using UnityEngine;
 
-// L9 - Arrays & foreach (In-Class Classwork)
+
+public class Classwork_Arrays_Foreach : MonoBehaviour
+{
+    void Start()
+    {
+        // L9 - Arrays & foreach (In-Class Classwork)
 // Work through the TODOs in order. Attach this to an empty GameObject and press Play to test.
 // Directions:
 //   Section A - read the code and write your predicted answer, then test it.
 //   Section B - write the code for each task.
 //   Section C - solve each mini-interview problem (the approach is up to you).
-public class Classwork_Arrays_Foreach : MonoBehaviour
-{
-    void Start()
-    {
         // For Section A, use this array:
-        int[] loot = { 5, 10, 15, 20 };
+        //int[] loot = { 5, 10, 15, 20 };
 
         // ============================================================
         // SECTION A: Trace & Predict (predict, then test)
@@ -66,12 +67,15 @@ public class Classwork_Arrays_Foreach : MonoBehaviour
         //
         // B2. TOTAL LOOT: add up every value in the loot array above and print
         //     the total.
-        int[] loot = { 5, 10, 15, 20 };
         int totalLoot = 0;
-        foreach (int loot in totalLoot)
+        int[] loot = { 5, 10, 15, 20 };
+       
+        foreach (int item in loot)
         {
-            totalLoot += loot;
+            totalLoot += item;
         }
+
+        Debug.Log(totalLoot);
         //
         // B3. INVENTORY LIST: given a string[] of items, print each item together
         //     with its index, like "0: torch".
@@ -88,96 +92,87 @@ public class Classwork_Arrays_Foreach : MonoBehaviour
         //
         // B4. UPGRADE A SLOT: change the third item of an int[] to a new value,
         //     then print the whole array.
-        int[] item = { 1, 2, 3};
-        item[2] = 4;
-        for (int i = 0; i < item.Length; i++)
-        {
-            Debug.Log(item[i]);
-        }
+        int[] slot = { 6, 4 , 11, 12};
+        slot[2] = 10;
 
+        foreach (int item in slot)
+        {
+            Debug.Log(item);
+        }
         // ============================================================
         // SECTION C: Mini-Interview (write the code)
         // ============================================================
         // C1. STRONGEST ENEMY: given int[] enemyHealth, find and print the
         //     largest value (don't use a built-in Max).
-        int[] enemyHealth = [ 35, 90, 45, 100, 40];
+        int [] enemyHealth = {10, 20, 40, 60, 25 };
+
         int largest = enemyHealth[0];
 
-        for (int i =1; i < enemyHealth.Length; i++)
+        for (int i = 0; i < enemyHealth.Length; i++)
         {
             if (enemyHealth[i] > largest)
-                {
-    
-                    largest = enemnyHealth[i];
-                
-                }
+            {
+                largest = enemyHealth[i];
+            }
         }
-            Debug.Log("Strongest enemy: " + largest);
-        //
         // C2. COUNT THE POTIONS: given a string[] of items and a target word
         //     (say "potion"), print how many times the target appears.
-        string[] items= {"sword", "dagger", "sheild", "potion", "potion"};
+        string[] item ={"potion","torch", "potion", "stick", "potion"};
+
         int count = 0;
+
         foreach (string item in items)
+        {
+            if (item == "potion")
             {
-                if (item == "potion")
-                {
-                    count++;
-                }
+                count++;
             }
-            Debug.Log("Potions found: " + count);
-        
-        //
+        }
+        Debug.Log(count);
         // C3. REVERSE ROLL CALL: given a string[] of party members, print the
         //     names from last to first.
-        string[] party = {"Kila", "Gorg", "Phil", "Jet"};
-        for (int i = party.Length -1; i>+ 0; i--)
+        string [] party = {"Lara", "Link", "Cloud", "Mario"};
+        for (int i = party.Length -1; i>= 0; i--)
         {
-            debug.Log(party[i]);
+            Debug.Log(party[i]);
         }
-        //
         // C4. SURVIVORS: given int[] enemyHealth, print how many enemies are
         //     still alive (health above 0).
-        int alive = 0;
+        int[] enemyHealth = { 30, 4, 25, 0, 0};
 
-        foreach (int hp in enemyHealth)
+        int survivors = 0;
+
+        foreach (int health in enemyHealth)
         {
-            if(hp > 0)
+            if (health > 0)
             {
-                alive++;
+                survivors++;
             }
+           
         }
-        Debug.Log("Surviviors: " + alive);
-        //
+
+         Debug.Log(survivors);
         // C5. SORT THE LOOT: given an int[] of values in any order, rearrange
         //     them so they run from smallest to largest, then print them in order.
-        int[] loot = { 9, 3, 7, 1, 5};
-        for (int i= 0; i < loot.Length - 1; i++)
-        {
-            for (int j = 0; j < loot.Length - 1 - i; j++)
-            {
-                if (loot[j] > loot[j +1])
-                {
-                    int temp = loot[j];
-                    loot[j] = loot[j + 1];
-                    loot[j + 1] = temp;
-                }
-            }
-        }
-
-        foreach (int value in loot)
-        {
-            Debug.Log(value);
-        }
-        //
+        
         // C6. FIND IN THE SORTED LOOT: using the now-sorted values from C5, look
         //     for a particular value and print whether it is in the list and, if
         //     so, at what index.
-        int[] loot = { 1, 3, 5, 7, 9};
-        int target = 7;
-        int foundIndex = -1;
         //
         // C7. PALINDROME WORD: given a word (say "level"), print whether it reads
         //     the same forwards and backwards.
+        string word ="level";
+
+        bool isPalindrome = true;
+
+        for (int i = 0; i < word.Length / 2; i++)
+        {
+            if (word[i] != word[word.Length - 1 -i])
+            {
+                isPalindrome = false;
+                break;
+            }
+        }
+        Debug.Log(isPalindrome);
     }
 }
